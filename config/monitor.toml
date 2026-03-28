@@ -1,0 +1,322 @@
+[output]
+directory = "C:\\news-monitor"
+filename = "private-credit-digest.html"
+ytd_filename = "private-credit-ytd-digest.html"
+
+[database]
+path = "data/news_monitor.db"
+
+[defaults]
+days_back = 5
+max_items_per_source = 15
+max_digest_items = 25
+
+[scoring]
+recency_half_life_hours = 24
+keyword_hit_weight = 0.18
+exact_phrase_bonus = 0.35
+linkedin_person_bonus = 0.2
+
+[scoring.source_weight]
+"Financial Times" = 1.0
+"Wall Street Journal" = 0.98
+"Bloomberg" = 0.95
+"Reuters" = 0.9
+"Institutional Investor" = 0.88
+"FundFire" = 0.87
+"Mergermarket" = 0.87
+"Debtwire" = 0.86
+"Private Equity International" = 0.86
+"Private Debt Investor" = 0.85
+"Buyouts" = 0.84
+"PE Hub" = 0.83
+"CNBC" = 0.82
+"TechCrunch" = 0.72
+"Hedgeweek" = 0.72
+"Ignites" = 0.71
+"The Information" = 0.84
+"LinkedIn" = 0.45
+
+[[topics]]
+id = "private-credit"
+name = "Private Credit"
+query = "\"private credit\""
+filename = "private-credit-digest.html"
+ytd_filename = "private-credit-ytd-digest.html"
+phrases = [
+  "private credit",
+  "private debt",
+  "direct lending",
+  "unitranche",
+  "nav lending",
+  "asset-based finance",
+  "private lending",
+]
+keywords = [
+  "apollo",
+  "ares",
+  "blue owl",
+  "blackstone credit",
+  "hps",
+  "golub",
+  "bdc",
+  "middle market",
+  "leveraged finance",
+  "credit fund",
+]
+exclusions = [
+  "consumer credit score",
+  "personal loan",
+]
+
+[[topics]]
+id = "private-equity"
+name = "Private Equity"
+query = "\"private equity\""
+filename = "private-equity-digest.html"
+ytd_filename = "private-equity-ytd-digest.html"
+phrases = [
+  "private equity",
+  "buyout",
+  "leveraged buyout",
+  "growth equity",
+  "sponsor-backed",
+  "take-private",
+]
+keywords = [
+  "blackstone",
+  "kkr",
+  "carlyle",
+  "apollo",
+  "vista",
+  "thoma bravo",
+  "hellman & friedman",
+  "silver lake",
+  "advent",
+  "permira",
+]
+exclusions = [
+  "private equity in your home",
+  "home equity",
+]
+
+[[topics]]
+id = "private-equity-exits"
+name = "Private Equity Exits"
+query = "\"private equity\" exits"
+filename = "private-equity-exits-digest.html"
+ytd_filename = "private-equity-exits-ytd-digest.html"
+phrases = [
+  "private equity exit",
+  "private equity exits",
+  "sponsor exit",
+  "portfolio company sale",
+  "take-private exit",
+  "secondary buyout",
+  "exit market",
+]
+keywords = [
+  "ipo",
+  "block trade",
+  "sale process",
+  "auction",
+  "divestment",
+  "realization",
+  "distribution to paid-in capital",
+  "dpi",
+  "continuation fund",
+  "secondary",
+]
+exclusions = [
+  "exit poll",
+  "employee exit interview",
+]
+
+[[topics]]
+id = "hedge-funds"
+name = "Hedge Funds"
+query = "\"hedge fund\" OR \"hedge funds\""
+filename = "hedge-funds-digest.html"
+ytd_filename = "hedge-funds-ytd-digest.html"
+phrases = [
+  "hedge fund",
+  "hedge funds",
+  "multi-strategy fund",
+  "macro fund",
+  "activist investor",
+  "quant fund",
+]
+keywords = [
+  "citadel",
+  "millennium",
+  "point72",
+  "elliott",
+  "pershing square",
+  "brevan howard",
+  "de shaw",
+  "two sigma",
+  "balyasny",
+  "man group",
+]
+exclusions = [
+  "hedge fund manager game",
+  "garden hedge",
+]
+
+[[topics]]
+id = "ai-asset-management"
+name = "AI and Asset Management"
+query = "\"artificial intelligence\" asset management"
+filename = "ai-asset-management-digest.html"
+ytd_filename = "ai-asset-management-ytd-digest.html"
+phrases = [
+  "artificial intelligence in asset management",
+  "ai in asset management",
+  "machine learning in asset management",
+  "ai investing",
+  "asset manager ai",
+  "investment management ai",
+]
+keywords = [
+  "portfolio management",
+  "wealth management",
+  "alpha generation",
+  "systematic investing",
+  "risk management",
+  "blackrock",
+  "state street",
+  "jpmorgan asset management",
+  "amundi",
+  "schroders",
+]
+exclusions = [
+  "video game asset",
+  "3d asset management",
+]
+
+[[sources]]
+id = "ft-google-news"
+type = "rss_search"
+name = "Financial Times"
+url_template = "https://news.google.com/rss/search?q={query}+site:ft.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["private-credit", "private-equity", "private-equity-exits", "hedge-funds", "ai-asset-management"]
+
+[[sources]]
+id = "bloomberg-google-news"
+type = "rss_search"
+name = "Bloomberg"
+url_template = "https://news.google.com/rss/search?q={query}+site:bloomberg.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["private-credit", "private-equity", "private-equity-exits", "hedge-funds", "ai-asset-management"]
+
+[[sources]]
+id = "wsj-google-news"
+type = "rss_search"
+name = "Wall Street Journal"
+url_template = "https://news.google.com/rss/search?q={query}+site:wsj.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["private-credit", "private-equity", "private-equity-exits", "hedge-funds", "ai-asset-management"]
+
+[[sources]]
+id = "reuters-google-news"
+type = "rss_search"
+name = "Reuters"
+url_template = "https://news.google.com/rss/search?q={query}+site:reuters.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["private-credit", "private-equity", "private-equity-exits", "hedge-funds", "ai-asset-management"]
+
+[[sources]]
+id = "cnbc-google-news"
+type = "rss_search"
+name = "CNBC"
+url_template = "https://news.google.com/rss/search?q={query}+site:cnbc.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["private-credit", "private-equity", "private-equity-exits", "hedge-funds", "ai-asset-management"]
+
+[[sources]]
+id = "private-debt-investor-google-news"
+type = "rss_search"
+name = "Private Debt Investor"
+url_template = "https://news.google.com/rss/search?q={query}+site:privatedebtinvestor.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["private-credit", "private-equity-exits"]
+
+[[sources]]
+id = "pe-hub-google-news"
+type = "rss_search"
+name = "PE Hub"
+url_template = "https://news.google.com/rss/search?q={query}+site:pehub.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["private-equity", "private-equity-exits"]
+
+[[sources]]
+id = "buyouts-google-news"
+type = "rss_search"
+name = "Buyouts"
+url_template = "https://news.google.com/rss/search?q={query}+site:buyoutsinsider.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["private-equity", "private-equity-exits"]
+
+[[sources]]
+id = "private-equity-international-google-news"
+type = "rss_search"
+name = "Private Equity International"
+url_template = "https://news.google.com/rss/search?q={query}+site:privateequityinternational.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["private-equity", "private-equity-exits"]
+
+[[sources]]
+id = "mergermarket-google-news"
+type = "rss_search"
+name = "Mergermarket"
+url_template = "https://news.google.com/rss/search?q={query}+site:mergermarket.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["private-equity", "private-equity-exits"]
+
+[[sources]]
+id = "debtwire-google-news"
+type = "rss_search"
+name = "Debtwire"
+url_template = "https://news.google.com/rss/search?q={query}+site:debtwire.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["private-credit", "private-equity-exits"]
+
+[[sources]]
+id = "hedgeweek-google-news"
+type = "rss_search"
+name = "Hedgeweek"
+url_template = "https://news.google.com/rss/search?q={query}+site:hedgeweek.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["hedge-funds"]
+
+[[sources]]
+id = "institutional-investor-google-news"
+type = "rss_search"
+name = "Institutional Investor"
+url_template = "https://news.google.com/rss/search?q={query}+site:institutionalinvestor.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["hedge-funds", "ai-asset-management", "private-equity"]
+
+[[sources]]
+id = "fundfire-google-news"
+type = "rss_search"
+name = "FundFire"
+url_template = "https://news.google.com/rss/search?q={query}+site:fundfire.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["ai-asset-management", "hedge-funds", "private-equity"]
+
+[[sources]]
+id = "ignites-google-news"
+type = "rss_search"
+name = "Ignites"
+url_template = "https://news.google.com/rss/search?q={query}+site:ignites.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["ai-asset-management"]
+
+[[sources]]
+id = "techcrunch-google-news"
+type = "rss_search"
+name = "TechCrunch"
+url_template = "https://news.google.com/rss/search?q={query}+site:techcrunch.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["ai-asset-management"]
+
+[[sources]]
+id = "the-information-google-news"
+type = "rss_search"
+name = "The Information"
+url_template = "https://news.google.com/rss/search?q={query}+site:theinformation.com&hl=en-US&gl=US&ceid=US:en"
+topic_ids = ["ai-asset-management"]
+
+[[sources]]
+id = "mohamed-el-erian-linkedin"
+type = "linkedin_manual"
+name = "LinkedIn"
+subject = "Mohamed El-Erian"
+file = "data/linkedin_posts.json"
+topic_ids = ["private-credit", "private-equity", "hedge-funds", "ai-asset-management"]
